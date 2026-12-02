@@ -68,6 +68,8 @@
 ## 前端任务与异步状态
 
 - 沿用户任务 → 当前对象 / 草稿 → 请求 / 订阅 → 后端提交结果 → 回显 / 修正检查。除了布局，还要确认选择有实际作用、失败可恢复、状态不串对象、交互沿平台组件契约。
+- 组件 / 交互变化沿实际宿主 → 公开契约与必要装配 → 具体编辑 / 选择实现 → 结果反显取证。核对公共外壳内是否又手写已有能力、原位切换是否挤动邻居、图文候选与收起标签是否沿统一层级、真实 label / value 与语义元数据是否保留；不以 import 或统一颜色替代实际复用。
+- 公共默认值、尺寸或浮层变化同时核对受影响旧消费者；同一补救配置遍布业务页时回公共 owner 判断。正常 slot、本地布局和独立业务语义仍可保留，按 [取证方法](review-method.md#组件复用与特调的取证) 区分，不将相似外观当成强制抽象依据。
 - 重点反例：旧请求回写新对象或结束新 loading、联动配置拆成多个不完整提交、取消也触发保存、卸载后 debounce 继续回写、已有组件 tooltip / 权限再包一套、空值 / 失败被显示为正常 0。
 - 代码锚点：`jetlinks-web-core` 的 `useInlineEditField.commit / blur / cancel` 使用 generation 和宿主提交契约；`useRequest` 与 `useWebSocket` 则应沿各自调用方核实重叠请求、重复订阅和清理，不能只看到 loading 或 onUnmounted 就认为生命周期闭环。
 - 规则 owner：[web](../../jetlinks-web/SKILL.md)、[异步结果与持续交互](../../jetlinks-web/references/state-management-rules.md#异步结果与持续交互)。

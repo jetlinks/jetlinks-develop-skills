@@ -14,6 +14,8 @@ description: 沿真实业务链路审查 JetLinks 代码、PR、方案或任务�
 3. 按变化选择下面的切片与规则；不在表中的场景也用同一路径。先看结果、安全和恢复，再判断职责、复杂度与通用性。审查校验 / 保护时先判断拒绝条件是否成立、是否误伤合法流程，再看 owner 和重复性；不能只解释现有规则为何会拒绝。
 4. 按 [证据与判定](references/review-method.md) 核对触发、影响、位置和合理反例；关键词命中、历史意见或个人偏好不是当前缺陷证据。
 
+新增 / 替换组件、改变交互或发现重复补丁时，按 [组件复用与特调的取证](references/review-method.md#组件复用与特调的取证) 核验实际实现、公共设计契约及合法例外；不能只因使用同一组件库、存在 import 或当前截图正常就判定通过。仅审本次受影响链路，不把普通文案修改扩成组件库审计。
+
 共享契约、跨边界行为、公共能力替换或跨仓接入发生实质变化，或用户要求全局审查时，按 [任务整体审查](references/review-method.md#任务整体审查) 覆盖累计改动与消费者；不以文件数、行数或技术关键词触发全套流程。
 
 ## 按需切片
@@ -29,7 +31,8 @@ description: 沿真实业务链路审查 JetLinks 代码、PR、方案或任务�
 | 事件、通知、持续订阅与历史实时交接 | [events](../jetlinks-events/SKILL.md) |
 | 规则、流程、调度、缓存、队列与资源 | [运行状态](../jetlinks-conventions/references/runtime-state-rules.md)、[事务与并发](../jetlinks-reactive/SKILL.md) |
 | DTO、序列化、配置、插件与协议 | [数据契约](../jetlinks-conventions/references/responsibility-and-generality-rules.md#数据契约与配置)、[protocol](../jetlinks-protocol/SKILL.md) |
-| 前端列表、详情、配置与异步状态 | [web](../jetlinks-web/SKILL.md) |
+| 公共组件接入、扩展、重复包装或配置化补丁 | [复用取证](references/review-method.md#组件复用与特调的取证)、[缺陷 / 能力缺口 / 业务差异](../jetlinks-conventions/references/root-cause-and-no-hack-rules.md)；设计与实现规则回对应领域 owner |
+| 前端列表、详情、配置与异步状态 | [web](../jetlinks-web/SKILL.md)；核对原位编辑、图文候选、反显和语义呈现的默认契约，沿 [前端链路](references/scenario-review-map.md#前端任务与异步状态) 观察实际行为 |
 | 安装、迁移、初始化、兼容、审计与交付 | [通用性](../jetlinks-conventions/references/responsibility-and-generality-rules.md)、[运行留痕](../jetlinks-conventions/references/runtime-state-rules.md#历史审计与可观测性)、[delivery](../jetlinks-delivery/SKILL.md) |
 
 需要沿代码展开或检查反例时查 [场景链路](references/scenario-review-map.md)。[历史与文献依据](references/design-sources.md) 和 [正反评估场景](references/evaluation-cases.md) 用于维护或特定疑点，不是普通审查必读链。

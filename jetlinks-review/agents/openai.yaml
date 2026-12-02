@@ -1,4 +1,4 @@
 interface:
   display_name: "JetLinks Review"
   short_description: "沿完整业务链路审查正确性与维护成本，以证据和反例避免误报或特调"
-  default_prompt: "使用 $jetlinks-review 沿当前业务链路取证，区分缺陷与合理反例，按实际风险引用开发规则。"
+  default_prompt: "使用 $jetlinks-review 沿当前业务链路取证；按变更核验组件与设计契约的实际复用、公共根因和配置化补丁，保留合法业务差异，以后果与证据区分缺陷和合理反例。"
