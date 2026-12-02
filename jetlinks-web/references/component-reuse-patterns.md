@@ -88,7 +88,7 @@
 | 条件筛选与快捷联动 | ConditionFilter 及字段、选项、回显与编码契约 |
 | 对象摘要 / 事实分区 | EntityCard、CardBox、SectionCard、KvGrid、TabsCard |
 | 状态 / 分类 / 图标选项 | MetaChip、ChipGroup、AppTag、平台 icon 与选择器 |
-| 下拉 / 菜单候选内容 | SelectOption；宿主保留搜索、选择和键盘语义 |
+| 下拉 / 菜单候选内容 | 有图文语义时默认 SelectOption，沿 [统一候选表达](action-and-selection-rules.md#触发入口与候选内容) 复用 icon、主名称和次级说明；宿主保留搜索、选择和键盘语义 |
 | 对象选择 | 平台对象 / 树选择器、CardSelect；按规模、层级、检索和单 / 多选能力核验 |
 | 市场资源浏览 / 选择 | MarketplaceResourcePicker；核验市场资源、分类、标签及详情语义是否适用 |
 | 抽屉与固定操作 | JlDrawerShell、StickyActionBar |

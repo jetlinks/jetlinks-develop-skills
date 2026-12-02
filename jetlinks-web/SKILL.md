@@ -7,6 +7,8 @@ description: 设计、实现或调整 JetLinks Vue3 页面与交互。先核验�
 
 负责前端任务闭环、信息表达、组件职责及状态。已定位的文案、prop 或样式调整直接修改，不为局部工作重做页面设计。
 
+**默认继承平台设计**：复用同时包含组件、交互和呈现契约。普通的“增加字段编辑 / 下拉选择”等请求，直接沿既有原位编辑、图文候选及主次层级实施，不等用户再次提出；仅在任务语义、提交范围或明确的新要求不适用时调整。引用同一个组件库但重新手写其已有交互或选项排版，不算完成复用。
+
 ## 工作方式
 
 1. 保留最新范围、已确认交互及明确不动的区域。从真实路由 / 注册入口定位宿主和组件 owner；同名设备、网关或扩展页不推定共用实现。已有锚点直接复用，不重新全域检索。
@@ -18,7 +20,8 @@ description: 设计、实现或调整 JetLinks Vue3 页面与交互。先核验�
 
 | 涉及的交互 | 契约入口 |
 | --- | --- |
-| 新增 / 改变原位编辑、标签、多语言或选择器 | [公共编辑能力与提交边界](references/component-reuse-patterns.md#公共编辑能力与提交边界) |
+| 维护已有资料、标签或多语言 | 默认就近原位编辑，保持阅读占位，越界沿公共展开能力悬浮；按语义选 InputEditable / Editable / I18nTextEditable / InlineEditForm，保留实际提交范围。见 [公共编辑能力](references/component-reuse-patterns.md#公共编辑能力与提交边界) |
+| 下拉、选择器或菜单候选 | 有图文语义时默认 SelectOption：语义 icon + 主名称 + 可读的次级说明，收起后保留紧凑当前值；不编造装饰图标或重复说明。宿主与边界见 [动作与选择](references/action-and-selection-rules.md#触发入口与候选内容) |
 | 搜索、状态筛选、批量操作与工具栏 | [同类场景的默认组合](references/component-reuse-patterns.md#同类场景的默认组合)；条件交互同时读 [筛选规则](references/condition-filter-rules.md) |
 | 页签、详情摘要、分区、边框或自适应 | [默认组合](references/component-reuse-patterns.md#同类场景的默认组合) 及对应布局小节 |
 | 列表滚动、异步详情与数量 | [内容区滚动](references/component-reuse-patterns.md#内容区滚动)、[局部加载](references/state-management-rules.md#列表与局部加载流程) |
@@ -35,7 +38,7 @@ description: 设计、实现或调整 JetLinks Vue3 页面与交互。先核验�
 | 核实组件 API / 导出 | [组件事实源](references/component-source-rules.md)；core 能力不明再查 [分类文档](references/core-capability-docs.md) |
 | 菜单 / 分区语义未明，内容平铺或说明感过强 | [业务语义、界面表达与密度](references/semantic-ui-design-rules.md) |
 | 卡片内容缺少业务重心，或需选择卡片／详情列表 | [按任务建立信息重心](references/semantic-ui-design-rules.md#按任务建立信息重心)；选型依据见 [设计文献](references/interaction-design-foundations.md) |
-| 按钮语义、轻量下拉、选择与选项内容 | [动作与选择](references/action-and-selection-rules.md) |
+| 按钮语义、强调层级或选择宿主不明 | [动作与选择](references/action-and-selection-rules.md) |
 | 设计器、联动配置、公式 / 规则编辑或交互分散 | [连续交互](references/task-interaction-rules.md)；整体体验的依据缺口再查 [设计依据](references/interaction-design-foundations.md) |
 | 后端 EnumDict / I18nEnumDict | [枚举渲染](references/enum-rendering-rules.md) |
 | 状态归属、重叠请求或生命周期 | [状态管理](references/state-management-rules.md) |
