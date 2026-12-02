@@ -1,4 +1,4 @@
 interface:
   display_name: "JetLinks Web"
-  short_description: "按业务语义设计 JetLinks 读写一体交互，复用平台组件并处理前端状态"
-  default_prompt: "使用 $jetlinks-web 围绕当前任务实现前端交互；复用真实平台组件，缺陷回组件 owner 修复并提交 PR。"
+  short_description: "先核验公共组件与既有交互，再实现 JetLinks 页面及业务差异"
+  default_prompt: "使用 $jetlinks-web 实现当前前端任务；写交互前核验实际宿主、公共组件及已确认选择，沿既有交互组合，缺陷回 owner 修复。"
