@@ -213,7 +213,7 @@ return QueryHelper.transformPageResult(
 - 复杂 SQL、原生 SQL、跨表查询、动态列、聚合或查询分析优先找当前模块的 `QueryHelper` / `DefaultQueryHelper` 模式。
 - `QueryHelper` 能承接 `QueryParamEntity`、排序、分页和映射时，不要手写字符串拼接的动态 SQL。
 - DSL / QueryHelper 无法准确表达时，可沿目标版本支持的原生 SQL 入口实现；相邻模式提供线索，没有样例本身不禁止必要能力。值必须参数化，动态标识符使用受控映射，不拼接不可信输入或重复维护多套 SQL 变体。
-- 原生 SQL 默认使用标准 SQL 和通用函数；不要写 `limit` 方言、专有 JSON / array / window 语法、特定锁语句或专用 hint，除非用户明确要求限定某个数据库，或目标模块已有明确数据库限定。
+- 业务查询保持中性表达；分页、JSON、排序、锁和 hint 等差异优先由目标 ORM 的正式扩展点实现，按 [数据库适配边界](advanced-crud-rules.md#核心原则) 核验支持范围。不能将“不在业务层耦合方言”误解为禁止 provider 使用原生能力。
 - 确需使用特定数据库方言时，在已有契约或 PR 中说明支持范围与真实兼容风险；不额外强制设计文档或回退机制。
 - 需要分析原生 SQL 结构时，优先走 `DefaultQueryHelper(operator).analysis(sql)` 或目标模块已有封装。
 - 写 SQL 时必须按真实业务数据量、筛选组合、分页深度、排序字段、索引命中和并发访问评估性能，不只满足当前功能输出。
