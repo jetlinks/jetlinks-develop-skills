@@ -16,11 +16,10 @@
 - 代码锚点：`jetlinks-components/io-component/.../ImportHelper.executeImport` 可按配置从 batch handler 回退到单条；这表明应用必须核实 handler 的事务与幂等契约，不是证明 fallback 本身有错。独立导出入口仍需追到权限和字段范围。
 - 规则 owner：[校验范围](../../jetlinks-crud/references/common-crud-rules.md#校验范围与变化语义)、[批量与文件](../../jetlinks-crud/references/advanced-crud-rules.md#导入导出与批量失败)。
 
-## 工单、审批、支付与人工动作
+## 状态迁移和可重放动作
 
-- 沿身份 / 关联对象 → 合法前态 → 并发仲裁 → 状态、回执和投影 → 后续动作检查。把请求身份、定义版本、执行轮次和操作者区分开，避免“任何状态都能保存”。
-- 重点反例：先查再改没有 CAS、影响行数为 0 仍成功、同幂等键不同载荷返回旧回执、只用一个对象 ID 去掉全部后续合法动作、迟到 Worker 把取消 / 新版本覆盖。
-- 代码锚点：`jetlinks-workflow` 的 `WorkflowTaskService.complete / previousSubmission / submitAndAdvance` 将重复请求、输入比较与推进联系起来，`runtime/WorkflowTransitions.commit` 仲裁 revision 和写入；`jetlinks-inspection` 的 `InspectionOperationService.execute` 同时涉及对象锁、动作权限和操作回执。必要校验不能因代码较长被当成重复删除。
+- 沿业务动作追到实际保存入口，核实已声明的前态和返回值语义。普通编辑不套用带版本、回执与投影的完整流程。
+- 发生[保存冲突](../../jetlinks-crud/references/common-crud-rules.md#保存冲突)时，先看是否已由框架正确处理。结合写入契约判断零行更新，不一律解释成冲突或成功。只在承诺重放安全时检查请求身份、返回结果和副作用。
 - 规则 owner：[状态与重复请求](../../jetlinks-crud/references/common-crud-rules.md#状态流转与重复请求)、[调用恢复](../../jetlinks-boundary/references/cross-service-call-rules.md#结果失败与恢复)。
 
 ## 跨服务命令、第三方适配与回调

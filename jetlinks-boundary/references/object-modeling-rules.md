@@ -4,6 +4,8 @@
 
 ## 依赖方向
 
+当通用能力本身需要扩展时，沿目标版本的现有分层落位。通用语义与注解归 `jetlinks-core`，跨对象基础机制归 `common-component`，对象类型、关系、归属和操作契约归 `relation-component`。字段取值、特定动作及其业务校验留在来源模块。仅新增一个业务声明时，复用已有扩展点，不逐层改公共模块。
+
 业务通过 `relation-component` 的公开对象 / 关系契约及 `jetlinks-core` 的通用模型、命令和语义注解声明能力。来源业务及其公共契约、core、relation 均不依赖任何 `ontology-*` 模块，不实现或导出 ontology 的 SPI / DTO，也不以其 HTTP 入口替代业务 / relation 契约。
 
 ontology 在上层发现和消费 relation 的对象、关系、属性与动作，负责本体特有组合、路径、事实和证据。其内部适配由 ontology owner 和宿主装配，不能成为业务运行的前提；`ontology-core` 名称中的 core 不改变此边界。
@@ -20,7 +22,7 @@ ontology 在上层发现和消费 relation 的对象、关系、属性与动作�
 | 管理员运行时新增“设备依赖控制器”等关系 | 使用 relation 的动态关系定义与授权维护入口，复用已有两端类型；不为每种配置生成实体或代码分支 |
 | 目标制品没有所需的新注解 / 对象能力 | 核验旧版已有 relation 能力，必要时沿公开 SPI 适配；仍不足才补 owner 契约或应用表，不因未装 ontology 就放弃 relation |
 
-只要求“当前唯一主负责人”时，核实关系 owner 的基数 / 原子替换能力；缺少时在正确 owner 补通用约束或复用业务写入口，不因一个唯一性要求新建审批、任职框架。
+业务只要求当前关联唯一时，核实原写入入口能否保证基数与原子替换。能力不足按[通用能力归属](../../jetlinks-conventions/references/responsibility-and-generality-rules.md#抽象与复杂度)处理，不在业务侧手写锁、查重或新建一套生命周期。
 
 ## 代码声明与动态配置
 

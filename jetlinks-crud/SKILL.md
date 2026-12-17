@@ -1,39 +1,25 @@
 ---
 name: jetlinks-crud
-description: 实现 JetLinks 实体、查询、写入、状态动作及导入导出。复用当前 CRUD 抽象，按需处理校验、批量与数据权限。
+description: 实现 JetLinks 实体、查询、写入、状态动作及导入导出。处理保存冲突、过度校验、批量与数据权限，复用已有 CRUD 保证。
 ---
 
 # JetLinks CRUD
 
-负责数据操作与状态不变量；权限规则归 AssetsHolder，事务执行归 reactive，外部联动归 events / boundary。
+沿用相邻基类与执行模型，只查改变的操作。普通编辑用已有保存入口，只补当前业务要求且框架尚未保证的约束。并发、重试、幂等和统一错误转换由所属能力处理。
 
-## 工作方式
-
-1. 核验目标模块的响应式 / 阻塞模型、Entity / Service / Controller 基类及相邻实现，按 [基础 CRUD](references/common-crud-rules.md) 选择最小完整变化。
-2. 新增或改变后端行为时，按 [设计与验证](../jetlinks-router/references/backend-design-test-driven-rules.md) 明确受影响契约与证据；不为已明确需求另建审批。
-3. 按当前操作读取细则，不整套加载：
-
-| 操作 | 细则 |
+| 改动 | 直接查看 |
 | --- | --- |
-| QueryParam、条件 DSL、排序、分页、QueryHelper 或 SQL | [查询 DSL](references/query-dsl-rules.md) |
-| 关联、汇总、批量、副作用、导入导出与部分失败 | [高级 CRUD](references/advanced-crud-rules.md) |
-| 自定义 termType、条件映射、关联表 exists | [动态条件](references/dynamic-term-rules.md) |
-| 审批、认领、发布 / 撤销等可重放动作 | [状态与重复请求](references/common-crud-rules.md#状态流转与重复请求) |
-| 准备自建告警、通知、计算配置 / 记录及管理功能 | [平台能力复用](../jetlinks-boundary/references/platform-capability-reuse-rules.md)：先判断通用能力归属，不默认生成新 CRUD |
-| 标准实体新增业务字段 | [版本化字段扩展](../jetlinks-boundary/references/application-platform-rules.md#标准实体字段扩展) |
-| 负责人、归属、对象关联或任职事实的建模 | [属性与对象关系选择](../jetlinks-boundary/references/object-modeling-rules.md) |
-| 新增或改变数据权限边界 | [AssetsHolder](../jetlinks-assets-permission/SKILL.md) |
+| 标准 CRUD | [实体](references/common-crud-rules.md#entity-规则) · [服务](references/common-crud-rules.md#service-规则) · [控制器](references/common-crud-rules.md#controller-规则) |
+| PATCH、清空或新增拒绝条件 | [校验范围](references/common-crud-rules.md#校验范围与变化语义)。区分未提交与显式清空，真实置空用 `setNull(...)` |
+| 提交失败、重复触发或覆盖 | [保存冲突](references/common-crud-rules.md#保存冲突)。先分清正常拒绝、提交错误和结果未知 |
+| 动作依赖前态或需安全重放 | [状态与重复请求](references/common-crud-rules.md#状态流转与重复请求)。写前预查不能保证提交时状态 |
+| 只改排序 | [排序](references/query-dsl-rules.md#排序)。保留用户指定的顺序，分页使用稳定排序 |
+| 增改过滤条件 | [合并服务端条件](references/query-dsl-rules.md#合并-queryparam-与服务端条件) · [嵌套条件](references/query-dsl-rules.md#嵌套-or--and) |
+| 现有条件难以表达 | 先复用[查询入口](references/query-dsl-rules.md#先选查询入口)。确需自定义 termType 时查[动态条件](references/dynamic-term-rules.md#核心原则) |
+| 复杂 SQL、关联与汇总 | [QueryHelper](references/query-dsl-rules.md#queryhelper-复杂查询) · [结果组合](references/query-dsl-rules.md#多查询结果组合)。避免 N+1 |
+| 批量写入或文件处理 | [批量更新](references/query-dsl-rules.md#批量更新) · [批量删除](references/query-dsl-rules.md#批量删除) · [导入导出与部分失败](references/advanced-crud-rules.md#导入导出与批量失败) |
+| 数据可见范围、独立授权入口 | [资产权限](../jetlinks-assets-permission/SKILL.md)。过滤先于分页、计数和汇总 |
+| 新增跨模块能力、公开对象或扩展标准字段 | [业务与平台边界](../jetlinks-boundary/SKILL.md)。内部辅助表无需对外发布 |
+| 用户可见文案 | 复用现有资源。新增文案再看[国际化范围](../jetlinks-conventions/references/i18n.md#何时需要补-i18n) |
 
-## 关键约束
-
-- 先复用基类、CRUD DSL、QueryParam、QueryHelper 和既有批量能力，不重复造端点、筛选 DTO、逐行写入或手工分页装配；真实置空使用 `setNull(...)`。
-- 输入格式与范围归 DTO / 框架，权限归权威入口，状态 / 持久化不变量归服务事务，危险空条件操作归操作 owner。保留独立安全边界，不在同链各层重复校验，也不为异常测试新增生产 guard。
-- 新增拒绝条件先核验规则来源与必要影响范围，再确定 owner；描述元数据、可选投影或性能目标不能直接变成全局门禁。稳定声明在配置 / 编译 / 装载阶段处理，动态输入与安全状态在实际边界处理，见 [校验范围](references/common-crud-rules.md#校验范围与变化语义)。
-- 权限条件应在分页、count、汇总之前生效；查询、详情、动作、批量和导出都要识别其 owner，不能只保护普通列表。
-- 批量先确定整批原子、分批提交或逐项结果；失败后逐条重放必须有原子性或幂等保障。
-- 必须一致的本地联动留在事务内；外部交付按 [事件规则](../jetlinks-events/SKILL.md) 选择时机与恢复方式。
-- 事务共享连接串行操作，事务外并发按 [reactive](../jetlinks-reactive/SKILL.md) 限制；不要用并发掩盖 N+1。
-- 优先可移植 SQL；查询形态、规模、索引、分页或批量风险变化时才补相称性能证据。
-- 复杂 DSL 按业务阶段命名；注释、工具类和 i18n 沿用 [编码规范](../jetlinks-conventions/SKILL.md)，不另起风格。
-
-阶段结束集中验证实际改变的数据结果、权限和状态语义；交代真实未覆盖风险。
+必须一致的本地写入留在事务内，共享连接[串行执行](../jetlinks-reactive/references/reactive-practice.md#事务与数据库并发)。外部联动按[事件规则](../jetlinks-events/SKILL.md)确定时机和恢复。阶段末验证改变的数据结果、权限或状态。
