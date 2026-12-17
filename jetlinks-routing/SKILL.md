@@ -10,8 +10,7 @@ description: 发现 JetLinks 工作区、确认模块归属并按需创建模块
 ## 工作方式
 
 1. 从根目录、聚合构建声明和软链接确认候选模块，按 [模块发现](references/module-list.md) 补必要事实。目录邻近、import 或图聚类不能证明 Maven 归属。
-2. 优先扩展现有业务模块；只有职责确无归属时，按 [模块创建](references/module-creation-rules.md) 建最小结构，不因样例缺失另起模块。
-3. 新增后端模块或能力时，使用 [设计与验证](../jetlinks-router/references/backend-design-test-driven-rules.md) 明确改变的契约和验收，复用已有授权。
+2. 按[事实与职责归属](references/module-list.md#判断代码应落到哪里)找到现有实现或契约层，相邻模块只作参考。独立职责无合适归属或确需独立装配、发布时，再按[模块创建](references/module-creation-rules.md)建最小结构。
 
 ## 关键边界
 

@@ -1,4 +1,4 @@
 interface:
   display_name: "JetLinks Boundary"
-  short_description: "核验并复用平台告警、计算、通知等能力，明确扩展点、业务职责与合法依赖"
-  default_prompt: "使用 $jetlinks-boundary 先核验可复用的平台能力，再按业务职责、目标版本与公开契约选择配置、组合或扩展，遵守依赖和命令边界。"
+  short_description: "划分业务与平台职责，按消费方式声明对象语义、动作与事件，核验依赖和能力复用"
+  default_prompt: "使用 $jetlinks-boundary 确认业务事实归属和实际消费者，复用平台能力，按需声明对象语义与公开契约，遵守依赖和命令边界。"
