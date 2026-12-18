@@ -84,5 +84,6 @@
 - 阅读顺序按 [信息重心](#按任务建立信息重心) 组织，分区名使用用户语言；纯查阅详情不为凑齐结构增加业务动作。
 - 维护范围按 [读写组合](component-reuse-patterns.md#读写一体与编辑层级) 选择；停用、发布等仍是业务动作，查看关联对象不触发当前内容编辑。
 - 相关内容需要并行核对时才左右分区；上下阅读更自然时使用单主区。图标、卡片、色彩服务身份、分组和状态，不以数量证明现代化。
+- 对象详情先查 web-core 的 `object-capability` 和 `useObjectCapabilities`，复用宿主的关联取数和可见区刷新。区分定时刷新与[来源推送](../../jetlinks-events/references/realtime-subscription-rules.md#对象订阅)，切换对象时取消旧读取并隔离迟到结果。
 
 对象引用、语义和动作沿来源公共契约，不为页面便利引入 ontology 依赖、第二份业务事实或平行权限。平台指标、告警和通知复用按 [boundary](../../jetlinks-boundary/references/platform-capability-reuse-rules.md)；只呈现已装配且授权可用的能力，示例数据不证明生产接通。

@@ -6,6 +6,7 @@
 
 - 必须原子保证的关系清理、冗余字段同步、状态 / 库存不变量，在所属事务内完成；可复用框架生命周期扩展，但核实它是否参与并被事务等待。
 - 已发生业务事实有多个消费者时，可用领域事件。对外发布或变更事件载荷时按[业务功能边界与语义声明](../../jetlinks-boundary/references/business-capability-rules.md#按消费方式声明)核对事件身份、可见范围和消费者。单一局部步骤不必为解耦形式新建事件体系。
+- 对象生命周期、关系定义和实际绑定分别用 `ObjectEventReference` 表达。解绑只改变关系。先核对已有事件桥，原业务关系由来源按规范方向发布。`ObjectEvents` 提交后尽力投递，不承诺重放。
 - 外部通知、消息与跨服务副作用在安全提交边界交付，跨服务调用保留 [命令契约](../../jetlinks-boundary/references/cross-service-call-rules.md)。
 - 持续消息使用 [订阅规则](realtime-subscription-rules.md)，一次性查询 / 命令不伪装订阅。
 
