@@ -16,7 +16,8 @@ description: 开发或扩展 JetLinks 业务功能时划分业务与平台职责
 | 异常处置、渠道发送或用户消息 | [告警与通知](references/platform-capability-reuse-rules.md#告警与通知) |
 | 指标、计算结果或公式配置 | [结果选型](references/platform-capability-reuse-rules.md#计算先选结果能力再选公式表达) · [公式](references/platform-capability-reuse-rules.md#可配置公式的统一支持) |
 | 应用依赖或标准实体扩展 | [平台边界](references/application-platform-rules.md) |
-| 属性、关系或独立对象 | [对象建模](references/object-modeling-rules.md) |
+| 对象建模、业务类别、用途与配置归属 | [声明选型](references/object-modeling-rules.md) · [本体消费](references/object-modeling-rules.md#本体如何消费声明) |
+| 关系导航、对象取数与聚合 | [对象查询](references/object-query-rules.md) |
 | 交互方式未定 | [本地接口、命令、事件或订阅](references/module-reference.md) |
 | 已确定使用命令 | [核对契约](references/cross-service-call-rules.md#先确认边界与能力) · [调用方](references/cross-service-call-rules.md#consumer-规则) · [提供方](references/cross-service-call-rules.md#provider-规则) · [失败恢复](references/cross-service-call-rules.md#结果失败与恢复) |
 
