@@ -18,9 +18,11 @@
 
 ## 样式与状态反馈
 
-- 使用现有组件库、Ant Design Vue token、项目 CSS / Less 变量与样式约定；颜色、字体、间距、阴影和 z-index 不在页面另造体系。
+- 使用现有组件库、Ant Design Vue token、项目 CSS / Less 变量与样式约定；颜色、字体、间距、阴影和 z-index 不在页面另造体系。所有 `var(--*)` 必须能追溯到当前仓样式 Token 事实源或局部明确声明，严禁引用未定义变量；新代码不新增已标注废弃的旧别名，也不硬编码脱离主题系统的主题色或中性色。
+- 样式遵循宿主预处理器、样式方案与作用域约定（如 Vue SFC 显式 `scoped` 与约定预处理器，不引入宿主已禁用或未装配的原子化工具类）；保持清晰换行与缩进，禁止压成不可读单行，改动后及时清理死样式。
 - 组件状态、尺寸与密度按 [选择与搭配](component-reuse-patterns.md#组件选择与搭配) 核对，同层协调不等于所有角色等大；视觉变量相同不代表阅读与编辑组合合理。
-- 优先公开 prop / slot / class 入口，不靠深选择器、DOM 操作或大范围覆盖规避组件缺陷；正常局部布局与业务样式仍可局部实现。
+- 优先公开 prop / slot / class / overlayClassName 入口，严控 `:deep()` 与 `!important`，不靠深选择器、DOM 操作或大范围覆盖规避组件缺陷或掩盖优先级冲突；正常局部布局与业务样式仍可局部实现。
+- 遵循当前仓的根缩放/单位体系与最小可读字号底线（常规可见文本不低于可读下限，数值指标注意等宽对齐），禁止魔法 `z-index`、无差别 `transition: all` 与未锁尺寸的 `contain: size` 塌陷，嵌套滚动区补 `overscroll-behavior: contain` 并兼容 `prefers-reduced-motion`。
 - loading、error、empty、disabled、hover、focus 和 selected 的表达复用平台能力；根据任务需要出现，不为每个子组件增加平行状态机。
 - 原型标注、TODO、开发解释与无来源占位指标不进入成品 UI。
 

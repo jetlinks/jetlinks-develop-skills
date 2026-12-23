@@ -16,8 +16,10 @@
 | 生命周期变动产生领域副作用 | events | Mono / Flux 链路需要处理时加 reactive |
 | 协议报文已有明确样例和目标字段 | protocol | 竞争根因或语义未决时由 systematic-solving 判定准入 |
 | 查找 Command 的生产者与消费者 | code-navigation + JetLinks 导航扩展 | 改写交互方式时加 boundary |
-| 已定位页面的一处文案 / prop / 样式 | web 的局部改动路径 | 仅加载实际改变的 copy、类型或组件契约规则 |
-| 新页面或主交互承载变化 | web 的页面设计路径 | 有后端接口变化再加入其 owner |
+| 已定位页面的一处文案 / prop / 局部样式 | web 的局部改动路径 | 仅加载实际改变的 copy、类型或组件契约规则；涉及视觉或样式调整时同步读取设计事实源与组件矩阵 |
+| 新页面规划、参考原型设计或可预览原型交互方案 | prototype-design | 按产品→UE→UI 产出可预览原型；须等用户确认后再按 agent-orchestration / web 拆解开发 |
+| 既有页面走查、专项 UI/UE 诊断、视觉对齐或可用性优化 | ui-ue-optimization | 纯走查默认只读出报告；涉及改造时补充 web，不破坏既有业务契约 |
+| 新页面实现或主交互承载变化 | web 的页面设计路径 | 有后端接口变化再加入其 owner |
 | 长任务恢复或阶段状态可能过期 | task-continuity | Git / Trellis 适配确有需要时读恢复映射 |
 | 多个已冻结契约、独立可验收的切片 | agent-orchestration | 由它选择实际协作模式、模型能力与验收 |
 | 多种根因或修复反复失败 | systematic-solving | 准入后按实际链路加入领域技能 |
@@ -32,7 +34,7 @@
 - 权威文档与临时运行态的落点：[制品归属](document-placement-rules.md)。
 - 编码约定、兼容性、注释、i18n、追踪与运维：[conventions](../../jetlinks-conventions/SKILL.md)。
 - 审查取证、合理反例与发现表达：[review](../../jetlinks-review/SKILL.md)；具体开发约束仍由各领域技能拥有。
-- 前端页面分型、组件和质量：[web](../../jetlinks-web/SKILL.md)。
+- 前端页面分型、组件和质量：[web](../../jetlinks-web/SKILL.md)；新页面原型规划归 [prototype-design](../../jetlinks-prototype-design/SKILL.md)，存量页专项 UI/UE 优化归 [ui-ue-optimization](../../jetlinks-ui-ue-optimization/SKILL.md)。
 - 分支、中文 Conventional Commit 与 PR：[delivery](../../jetlinks-delivery/SKILL.md)。
 
 用户要求分析时交付可支撑当前决策的事实与未决项；要求实现时沿已明确目标推进到可验证结果。对状态询问简短作答后回到主线；不要因新一轮对话重新提问已解决的问题。

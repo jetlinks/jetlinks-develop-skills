@@ -28,8 +28,10 @@
 
 ## 跨模块资源
 
-运行时模块能力沿已有 moduleRegistry 注册与读取契约协作，不深导入其他业务模块私有 API、hooks 或组件。源码候选为 core src/utils/module-registry.ts，公共别名与实际解析目标一致后再使用。
+- 仅当能力业务中立（不绑定特定模块的 API、权限或 Store）、契约稳定且已有真实跨模块消费者时，才评估上提 `jetlinks-web-core`。不因单处相似或新增一个调用方就上提。
+- 业务域能力留在归属模块，优先通过 `register.ts` 向 `moduleRegistry` 注册。消费方按需读取，必须处理目标模块未装配时的降级。页面槽位扩展用 `componentsRegistry` / `RegistryComponent`。
+- 模块间有硬依赖且提供方有稳定公开入口时可直接引入。稳定共享类型、纯工具和 core 公共能力可从公开入口静态导入。禁止跨模块私有深导入（含直接引用对方内部路径）或复制实现。
 
-提供方从模块 index.ts / register.ts 的 register 接入，消费者核验 getResource / getResourceItem 及真实类型；稳定共享类型、纯工具和 core 公共能力可直接从公开入口导入，不为每个函数新增运行时注册。不能仅凭此文中的方法名推断目标版本参数。
+运行时注册可查 core `src/utils/module-registry.ts`，确认公共别名与实际解析目标一致。沿提供方 `index.ts` / `register.ts` 的 `register` 入口和消费方 `getResource` / `getResourceItem` 调用核验真实类型，不凭方法名推断目标版本参数。
 
 必要时用 rg 定点检索已知符号及调用方；不为满足样例数量扫描全部模块。

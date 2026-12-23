@@ -7,8 +7,9 @@ description: 设计、实现或调整 JetLinks Vue3 页面与交互。先核验�
 
 从实际路由或注册入口确认宿主，保留已确认的交互、提交范围和明确不改的区域。同名页面不能推定共用实现。
 
-- **局部修改**。已有组件和契约明确时，文案、prop 或样式直接沿用现有写法，验证变化即可。
-- **新页面或交互变化**。从用户要完成的任务确定对象、动作与反馈。布局未定时查[页面分型](references/page-pattern-decision-rules.md)，主路径变化看[页面设计](references/web-development-rules.md#从任务确定结构)。只澄清仍影响业务含义、保存范围或主要路径的问题。
+- **局部修改**。已有组件和契约明确时，文案或 prop 直接沿用现有写法，验证变化即可。
+- **新页面或交互变化**。新建页面、规划原型或修改 UI/UE 样式前，先按[设计规范与样式事实源](references/core-capability-docs.md#设计规范与样式事实源)读取当前版本视觉文档与组件矩阵。新页面原型规划由 `jetlinks-prototype-design` 协同，存量页专项 UI/UE 走查由 `jetlinks-ui-ue-optimization` 协同。
+  从用户要完成的任务确定对象、动作与反馈。布局未定时查[页面分型](references/page-pattern-decision-rules.md)，主路径变化看[页面设计](references/web-development-rules.md#从任务确定结构)。只澄清仍影响业务含义、保存范围或主要路径的问题；纯前端实现细节按规范自行落实，确需用户拍板时用业务后果、默认推荐与破例风险说明，严禁拿前端术语包装绕过公共组件、权限、接口口径或跨模块边界。
 - **能力缺口**。先核实目标版本[公开导出和用法](references/component-source-rules.md)。优先 props、slots、schema 和项目封装。缺少样例时根据公开契约做最小验证。按[选型与扩展](references/capability-reuse-rules.md#选型与扩展)判断业务差异，通用缺陷回[所属组件修复](../jetlinks-conventions/references/root-cause-and-no-hack-rules.md#通用组件缺陷的闭环)，按授权交付。
 
 ## 按改动选择契约
@@ -28,7 +29,7 @@ description: 设计、实现或调整 JetLinks Vue3 页面与交互。先核验�
 
 ## 实现与验证
 
-- 沿用 Vue 3 SFC、`script setup lang="ts"`、现有样式 token、国际化、权限和路由。`@jetlinks-web/components` 是基础层，`@jetlinks-web-core/components` 是项目层，分别核实导出。不复制控件或深导入业务私有实现。
+- 沿用 Vue 3 SFC、`script setup lang="ts"`、现有样式 token、国际化、权限和路由。按目标版本的[包边界](references/component-source-rules.md#按层定位)导入，已迁能力只用 `@jetlinks-web-core/*` 公开导出，未迁移时逐包核验解析路径与导出。不复制控件或深导入业务私有实现。
 - 展示组件不隐式请求 API、写全局状态或编排业务。按职责拆分。成品界面用业务内容和状态表达含义，去掉开发说明、TODO 和无关内部标识。
 - 阶段末按[质量验证](references/quality-and-type-rules.md#验证)检查受影响的进入、完成、取消及布局。共享契约、前后端状态链路或公共能力替换有实质变化时，再[检查累计结果与消费者](../jetlinks-review/references/review-method.md#任务整体审查)。说明实际变化、决定与未验证范围。
 

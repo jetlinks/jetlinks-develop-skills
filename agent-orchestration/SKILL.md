@@ -21,6 +21,8 @@ Keep `SINGLE_OWNER` unless an independent evidence question, exclusively owned i
 
 For a substantive multi-slice `OrchestrationProgram`, the primary owns contracts, coordination, acceptance and host integration / validation; leaf code, tests, docs and repair stay with workers. An optional read-only scout does not turn ordinary single-owner implementation into a program.
 
+Before dispatch, size each slice against the executor context window, split large work into research / freeze then exclusive write slices, use `Stop & Re-slice` to report budget or scope expansion to the parent, and rotate to a fresh clean thread for a new issue or independent re-review.
+
 Validate coherent integrated stages and reuse valid evidence. Authority, identity, ownership and required acceptance are gates; counts, verbosity and optional packet fields are efficiency diagnostics.
 
 ## Conditional details
