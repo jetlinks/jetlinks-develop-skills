@@ -62,6 +62,21 @@ An `OrchestrationProgram` is a bounded composition of stages, not a new route mo
 - the expected gain in quality, critical path, or context isolation exceeds coordination and integration cost;
 - the primary can retain ownership of shared contracts and final integration.
 
+### Context-Budget Task Sizing & Parent Progress View
+
+For a 256K-class executor, use adjustable planning heuristics rather than hard gates. Aim for about 25% (~64K tokens) of net planning work, cap planning at about 35% (~90K tokens), stop expanding reads around 60% actual use, and if work has not entered wrap-up by about 70%, stop and reserve about 30% for verification and handoff. These levels guide early slicing and stop decisions, not precise accounting.
+
+When token counts are unavailable, use structural signals: one independently verifiable objective, two to five core read sources, one to five tightly scoped write files, and one to three verification commands. Split research / contract freeze from implementation when a slice has multiple independent objectives, needs broad discovery or unresolved semantics, exceeds this shape, or would consume most of the budget before deterministic validation. Keep `SINGLE_OWNER` when one owner can carry one coherent objective through the required context, files are tightly coupled, or coordination cost would exceed the context savings.
+
+The parent keeps a lightweight progress view and updates rows in place instead of appending a running narrative:
+
+```text
+| ID | Contract | Depends | Write Set | Status | Evidence |
+|----|----------|---------|-----------|--------|----------|
+```
+
+Keep only current status and evidence locators in this view. Raw logs stay at their source.
+
 Use `SINGLE_OWNER`, optionally preceded by read-only scouts, when the task is small, tightly coupled, needs the same context everywhere, or has an unknown common root cause. Do not create a program merely because a task names multiple technologies or modules.
 
 ```text
@@ -228,6 +243,8 @@ The normalized record inherits `parent_assignment_id=primary`, the delegate dept
 - add execution class, contract state, oracle, risk flags and reversibility only for an economy write;
 - use the full parent, budget and broker authority fields only for host-enforced nested delegation. A compact capsule is depth-one and cannot request brokered delegation.
 
+Capsules should provide precise file or symbol anchors, explicit budget boundaries and stop conditions. Central control-plane constraints are inherited, so do not paste them into every capsule.
+
 The canonical expanded record is:
 
 ```text
@@ -320,6 +337,10 @@ The child cannot add public-contract ownership, final acceptance, delivery, comm
 - Interrupt or stop work whose inputs have become stale; do not let an obsolete Agent finish merely because it already consumed tokens.
 - When a continuity capability exists, persist only the `RouteDecision` revision, active assignment IDs and status, source fingerprints, Result Packet locators, integration owner and exact critical-path next action. After compaction or handoff, reconcile those identities before spawning; do not duplicate an Agent whose result is still running or already recorded.
 
+### Thread Freshness & Rotation
+
+Reuse a live thread for local additions to the same objective while its source, contract and context remain current. Default to a new clean thread for a new independent issue, an independent cold-start review, a shared-contract change, the third substantive revision round after two rounds of substantive rework, or a compressed thread whose remaining implementation surface is still large. Transfer only the current capsule, accepted evidence locators and next action. Keep the same `assignment_id` only when resuming the same unmodified dispatch; any new dispatch after a contract change, re-slice or new objective must use a new `assignment_id` (declaring `supersedes` when explicitly replacing an invalidated assignment), and rotation never waives acceptance obligations.
+
 ### Conditional normalized revision events
 
 These fields are for maintained audit traces and host adapters, not a ledger required for every user message. Schema 5 remains current; historical schema 1–4 traces remain readable.
@@ -352,6 +373,10 @@ A primary acceptance rejection is an informative failure. Preserve the rejected 
 
 The escalation packet contains verified facts, unchanged constraints, source fingerprint, artifacts or diff, exact failure signature, invalidated assumptions, evidence locators and the decision still needed. Exclude unsupported speculation and the previous Agent's hidden reasoning chain.
 
+### Stop & Re-slice
+
+Stop the slice and report to the parent on a write-set overrun, an unresolved or incorrect contract, source drift, a budget that cannot cover required validation, or a first informative failure that exposes a bad boundary. Return only five stop-summary items: `completed`, `changed`, `blocker`, `remaining verification` and `reslice suggestion`. The parent retains the evidence, closes or invalidates the affected attempt and dispatches new `assignment_id`s according to the transition type: omit `retry_of` for a substantive same-tier re-slice with narrowed scope, use `retry_of` only for an escalated retry of a recorded failed assignment, and use `supersedes` only when explicitly replacing an invalidated assignment. Do not keep broadening the same slice after a stop signal.
+
 ## 8. Result integration and verification
 
 Return only the delegated result and relevant acceptance evidence in ordinary interaction. When a host requires a normalized compact `Result Packet`, use this form; empty `unverified_items` and conflict lists are valid and require no additional investigation:
@@ -365,6 +390,8 @@ unverified_items
 scope_or_contract_conflicts
 escalation request only when needed
 ```
+
+Keep routine Result Packets concise, roughly 300–800 tokens. Put large logs in files outside the repository and pass only their paths.
 
 Do not launch a new check just to replace an honest empty or unverified field with a stronger-looking packet. Evidence locators may point to existing tests, diffs, source anchors or runtime observations; do not copy raw logs into the packet. For a write result, `changed_artifacts` must be non-empty and inspected before acceptance. `evidence_scout`, `review` and `validation` are read-only work classes and must not return changed artifacts.
 

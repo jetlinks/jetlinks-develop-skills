@@ -18,6 +18,8 @@ JetLinks 开发技能包。每个技能目录直接位于仓库根目录，包�
 | [jetlinks-protocol](jetlinks-protocol/SKILL.md) | 注册、传输、报文与应答 | 产品专属业务 |
 | [jetlinks-conventions](jetlinks-conventions/SKILL.md) | 职责、语义、通用性、运行状态和编码约定 | 各领域已拥有的细则 |
 | [jetlinks-web](jetlinks-web/SKILL.md) | 页面任务、组件、交互及前端状态 | 后端契约与权限实现 |
+| [jetlinks-prototype-design](jetlinks-prototype-design/SKILL.md) | 新页面目标、角色权限、信息架构与原型交互 | 通用工程实现、既有页面微调与代码审查 |
+| [jetlinks-ui-ue-optimization](jetlinks-ui-ue-optimization/SKILL.md) | 既有页面 UI/UE 诊断、操作减噪与视觉对齐 | 新页面原型、纯逻辑修复与代码审查 |
 | [jetlinks-web-style](jetlinks-web-style/SKILL.md) | 旧名称兼容，转交 jetlinks-web | 独立的布局或交互规范 |
 | [jetlinks-review](jetlinks-review/SKILL.md) | 审查路径、证据、反例与判定 | 开发规则及自动修复授权 |
 | [jetlinks-delivery](jetlinks-delivery/SKILL.md) | 提交信息、分支、推送与 PR | 再做设计或完整诊断 |

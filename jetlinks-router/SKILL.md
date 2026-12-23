@@ -21,6 +21,8 @@ description: 为入口不明确的 JetLinks 任务选择最少的相关技能。
 | 设备报文、编解码、认证或应答 | [protocol](../jetlinks-protocol/SKILL.md) |
 | 复杂度、通用策略、运行状态、编码、国际化或观测 | [conventions](../jetlinks-conventions/SKILL.md) |
 | 前端页面选型、交互与实现 | [web](../jetlinks-web/SKILL.md) |
+| 新页面规划、参考原型设计、信息架构或可预览交互原型 | [prototype-design](../jetlinks-prototype-design/SKILL.md) |
+| 既有页面走查、UI/UE 诊断、视觉对齐或可用性优化 | [ui-ue-optimization](../jetlinks-ui-ue-optimization/SKILL.md) |
 | 审查代码、PR 或方案 | [review](../jetlinks-review/SKILL.md) |
 | 提交、分支、推送或 PR | [delivery](../jetlinks-delivery/SKILL.md) |
 | 维护技能或沉淀知识 | [capture](../jetlinks-capture/SKILL.md) |
