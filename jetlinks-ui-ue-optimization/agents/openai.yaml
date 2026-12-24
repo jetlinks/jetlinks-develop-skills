@@ -1,4 +1,4 @@
 interface:
   display_name: "JetLinks UI/UE Optimization"
   short_description: "走查、诊断并优化 JetLinks 既有页面的可用性与视觉一致性"
-  default_prompt: "使用 $jetlinks-ui-ue-optimization 走查当前 JetLinks 既有页面；默认只读，先读源码、设计事实源、组件矩阵与宿主 AGENTS.md，按状态、操作、视觉复用与红线输出分级报告。"
+  default_prompt: "使用 $jetlinks-ui-ue-optimization 走查当前 JetLinks 既有页面；默认只读，先读源码、当前版本视觉与标准页面规范、CSS 规范、组件矩阵及宿主 AGENTS.md，按页面分型与布局结构、状态、操作、视觉复用与红线输出分级报告。"

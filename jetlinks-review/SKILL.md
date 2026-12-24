@@ -27,7 +27,7 @@ description: 沿真实业务链路审查 JetLinks 代码、PR、方案或任务�
 | 并发、重放、跨服务副作用 | [状态与重复请求](references/scenario-review-map.md#状态迁移和可重放动作) · [命令与回调](references/scenario-review-map.md#跨服务命令第三方适配与回调) |
 | 事件、订阅、规则、资源、协议或迁移 | 按[场景链路](references/scenario-review-map.md)选相应章节，回到实际契约判定 |
 | 更换组件、重复包装或交互变化 | 按[组件复用与特调](references/review-method.md#组件复用与特调的取证)对组件、Hook 和工具查重，核对已迁移旧包误用与跨模块降级，不能凭 import 或截图判定通过 |
-| 前端样式、列表、详情和异步状态 | 沿[前端链路](references/scenario-review-map.md#前端任务与异步状态)核对样式工程合规性、原位编辑、候选、反显与语义呈现，按需验证运行时反例并抽查高风险注释一致性 |
+| 前端样式、列表、详情和异步状态 | 沿[前端链路](references/scenario-review-map.md#前端任务与异步状态)核对页面装配与布局结构、样式工程合规性、原位编辑、候选、反显与语义呈现，按需验证运行时反例并抽查高风险注释一致性 |
 
 ## 输出
 
