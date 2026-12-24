@@ -1,4 +1,4 @@
 interface:
   display_name: "JetLinks Prototype Design"
   short_description: "按产品→UE→UI流程设计 JetLinks 可预览原型，用户确认后再拆解开发"
-  default_prompt: "使用 $jetlinks-prototype-design 设计当前 JetLinks 页面原型；先读参考原型、设计事实源、组件矩阵与宿主 AGENTS.md，按产品→UE→UI 自动联动已装技能产出可预览原型，等待用户预览确认后再按编排规范拆解开发任务。"
+  default_prompt: "使用 $jetlinks-prototype-design 设计当前 JetLinks 页面原型；先读参考原型、当前版本视觉与标准页面规范、组件矩阵及宿主 AGENTS.md，先定页面分型与编辑容器，按产品→UE→UI 自动联动已装技能产出可预览原型，等待用户预览确认后再按编排规范拆解开发任务。"

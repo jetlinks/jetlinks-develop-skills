@@ -81,7 +81,9 @@
 - 公共默认值、尺寸或浮层变化同时核对受影响旧消费者；同一补救配置遍布业务页时回公共 owner 判断。正常 slot、本地布局和独立业务语义仍可保留，按 [取证方法](review-method.md#组件复用与特调的取证) 区分，不将相似外观当成强制抽象依据。
 - 交互反例包括旧请求回写新对象、联动配置拆成多个不完整提交、取消也触发保存、卸载后 debounce 继续回写、已有组件 tooltip / 权限再包一套、空值 / 失败被显示为正常 0。
 - 代码锚点：`jetlinks-web-core` 的 `useInlineEditField.commit / blur / cancel` 使用 generation 和宿主提交契约；`useRequest` 与 `useWebSocket` 则应沿各自调用方核实重叠请求、重复订阅和清理，不能只看到 loading 或 onUnmounted 就认为生命周期闭环。
-- 规则 owner：[web](../../jetlinks-web/SKILL.md)、[异步结果与持续交互](../../jetlinks-web/references/state-management-rules.md#异步结果与持续交互)、[样式与状态反馈](../../jetlinks-web/references/quality-and-type-rules.md#样式与状态反馈)。
+- 规则 owner：[web](../../jetlinks-web/SKILL.md)、[页面结构与装配规范](../../jetlinks-web/references/core-capability-docs.md#页面结构与装配规范)、[异步结果与持续交互](../../jetlinks-web/references/state-management-rules.md#异步结果与持续交互)、[样式与状态反馈](../../jetlinks-web/references/quality-and-type-rules.md#样式与状态反馈)。
+
+改动涉及页面结构、列表工具栏、表格结果区、新增/编辑弹层或交互变化时，先按[页面结构与装配规范](../../jetlinks-web/references/core-capability-docs.md#页面结构与装配规范)定位当前版本的标准页面规范，核查新增或修改区域的实际装配与可见后果：包括外层是否重复套壳或出现双返回/双滚动、工具栏槽位可见性（如未停靠时辅助动作是否误入仅停靠插槽）与主按钮唯一性、表格模式/分页口径/操作列收纳、是否重复覆写壳层已托管样式，以及录入弹窗的防误关、回填失败重试、校验前上锁与会话代次隔离。按明确契约、触发场景与用户可见后果判级，避免因省略无业务用途的可选区域或合理业务变体误报。
 
 改动涉及样式或 UI 文件时，对照当前仓 CSS 规范、Token 事实源与宿主约定抽核工程合规性（不要求对无关存量全量治理）：检查是否存在未定义 `var(--*)`、新增已标注废弃的旧 Token 别名或硬编码主题色、缺失 `scoped`/约定预处理器、误用宿主未启用或已移除的工具类、压缩成不可读单行的 CSS、大范围 `:deep()` 或无依据 `!important`、低于可读下限的字号、魔法 `z-index`、无差别 `transition: all`、未锁尺寸导致塌陷的 `contain: size`、嵌套滚动缺少 `overscroll-behavior: contain` 以及死样式。
 
